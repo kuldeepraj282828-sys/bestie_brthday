@@ -1,0 +1,152 @@
+ *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins', sans-serif;
+  background: linear-gradient(135deg,#ff9ecf,#ff69b4,#ff1493);
+  min-height:100vh;
+  padding:60px 20px;
+}
+
+.page-title{
+  text-align:center;
+  color:white;
+  margin-bottom:50px;
+  font-size:32px;
+}
+
+/* GRID */
+.cards-container{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap:30px;
+  max-width:1000px;
+  margin:auto;
+  perspective:1200px;
+}
+
+/* CARD */
+.card{
+  height:240px;
+  cursor:pointer;
+  position:relative;
+}
+
+/* INNER FLIP */
+.card-inner{
+  width:100%;
+  height:100%;
+  position:relative;
+  transition:transform 0.8s;
+  transform-style:preserve-3d;
+}
+
+.card.flip .card-inner{
+  transform:rotateY(180deg);
+}
+
+/* FRONT + BACK */
+.card-front, .card-back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:22px;
+  padding:25px;
+  backface-visibility:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.4);
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* DIFFERENT GLASS COLORS */
+.card:nth-child(1) .card-front,
+.card:nth-child(1) .card-back{
+  background:rgba(255,182,193,0.35);
+}
+
+.card:nth-child(2) .card-front,
+.card:nth-child(2) .card-back{
+  background:rgba(255,105,180,0.35);
+}
+
+.card:nth-child(3) .card-front,
+.card:nth-child(3) .card-back{
+  background:rgba(255,20,147,0.35);
+}
+
+.card:nth-child(4) .card-front,
+.card:nth-child(4) .card-back{
+  background:rgba(219,112,147,0.35);
+}
+
+.card:nth-child(5) .card-front,
+.card:nth-child(5) .card-back{
+  background:rgba(255,160,122,0.35);
+}
+
+/* TITLE */
+.card-front h3{
+  color:white;
+  font-size:18px;
+  margin-bottom:15px;
+}
+
+/* TAP INDICATOR */
+.card-front::after{
+  content:"Tap to open 💕";
+  font-size:13px;
+  margin-top:10px;
+  opacity:0.8;
+  animation:pulse 1.8s infinite;
+  color:white;
+}
+
+/* BACK */
+.card-back{
+  transform:rotateY(180deg);
+  color:white;
+  font-size:14px;
+  line-height:1.6;
+}
+
+/* HOVER EFFECT */
+.card:hover{
+  transform:translateY(-8px);
+  transition:0.3s;
+}
+
+/* PULSE ANIMATION */
+@keyframes pulse{
+  0%{opacity:0.5;}
+  50%{opacity:1;}
+  100%{opacity:0.5;}
+}
+  .next-btn{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  padding:14px 28px;
+  border-radius:50px;
+  text-decoration:none;
+  font-weight:600;
+  font-size:16px;
+  color:white;
+  background: linear-gradient(135deg,#ff69b4,#ff1493);
+  box-shadow:0 10px 25px rgba(255,20,147,0.5);
+  transition:0.3s ease;
+  z-index:5;
+}
+
+.next-btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 15px 35px rgba(255,20,147,0.7);
+}

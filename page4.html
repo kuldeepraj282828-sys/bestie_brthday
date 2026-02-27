@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Forever Promise 💖</title>
+  <link rel="stylesheet" href="style4.css">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<div class="promise-card">
+
+  <h1 class="promise-title">
+    <span class="typing"></span>
+  </h1>
+
+  <p class="promise-text">
+    No matter what happens…<br><br>
+    No matter how life changes…<br><br>
+    I promise I’ll always stay by your side 🥹<br><br>
+    Through every fight, every laugh, every tear…<br><br>
+    You are my constant. You are my safe place 💕<br><br>
+    This isn’t just a birthday wish…<br><br>
+    It’s a forever promise ❤️
+  </p>
+
+  <h2 class="ending-line">
+    Happy Birthday Once Again, My Forever Person 💋💖
+  </h2>
+
+</div>
+
+<a href="index.html" class="replay-btn">Replay Again 💕</a>
+
+<script>
+  // Typing Effect
+  const text = "Forever With You 🫶✨";
+  let i = 0;
+  function typeEffect(){
+    if(i < text.length){
+      document.querySelector(".typing").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeEffect, 80);
+    }
+  }
+  typeEffect();
+
+  // Floating Hearts Generator
+  const heartsContainer = document.querySelector(".hearts");
+  setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heartsContainer.appendChild(heart);
+
+    setTimeout(()=>{ heart.remove(); }, 6000);
+  }, 500);
+</script>
+
+</body>
+</html>

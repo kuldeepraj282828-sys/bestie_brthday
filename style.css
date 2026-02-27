@@ -1,0 +1,91 @@
+html, body{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  flex-direction:column;
+}
+
+/* FULL SCREEN COVER BACKGROUND */
+body{
+  background: url("bg.png") no-repeat center center fixed;
+  background-size: cover;   /* full screen cover */
+  font-family: 'Poppins', sans-serif;
+  color:white;
+}
+
+.overlay{
+  min-height:100vh;
+  background: rgba(0,0,0,0.35);
+  text-align:center;
+  padding:50px 20px;
+}
+
+/* BIG CURSIVE TITLE */
+.main-title{
+  font-family: 'Dancing Script', cursive;
+  font-size:55px;
+  text-shadow:0 0 30px rgba(255,0,150,0.9);
+  margin-bottom:30px;
+}
+
+/* PHOTOS */
+.photos{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  margin-bottom:25px;
+}
+
+.photos img{
+  width:150px;
+  height:200px;
+  object-fit:cover;
+  border-radius:25px;
+  border:6px solid white;
+  box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+.photos img:first-child{
+  transform:rotate(-6deg);
+}
+
+.photos img:last-child{
+  transform:rotate(6deg);
+}
+
+/* SUBTITLE BELOW IMAGES */
+.subtitle{
+  font-family: 'Playfair Display', serif;
+  font-size:22px;
+  margin-top:15px;
+}
+
+/* MESSAGE TEXT */
+.message{
+  font-family: 'Poppins', sans-serif;
+  font-size:16px;
+  margin-top:10px;
+  opacity:0.9;
+}
+
+  .next-btn{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  padding:14px 28px;
+  border-radius:50px;
+  text-decoration:none;
+  font-weight:600;
+  font-size:16px;
+  color:white;
+  background: linear-gradient(135deg,#ff69b4,#ff1493);
+  box-shadow:0 10px 25px rgba(255,20,147,0.5);
+  transition:0.3s ease;
+  z-index:5;
+}
+
+.next-btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 15px 35px rgba(255,20,147,0.7);
+}
